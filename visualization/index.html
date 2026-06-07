@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Async RL Training Simulator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <header class="hero">
+        <div class="particles" id="particles"></div>
+        <div class="hero-content">
+            <h1>Async RL Training Simulator</h1>
+            <p>Discrete-event modeling of RL architectures for scaling throughput without quality degradation.</p>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="controls panel glass">
+            <h2>Parameters</h2>
+            <div class="control-group">
+                <label>Number of GPUs: <span id="gpu-count-val">32</span></label>
+                <input type="range" id="gpu-count" min="1" max="256" value="32">
+            </div>
+            <div class="control-group">
+                <label>Model Size (B): <span id="model-size-val">7.0</span></label>
+                <input type="range" id="model-size" min="0.5" max="70" step="0.5" value="7.0">
+            </div>
+            <div class="control-group">
+                <label>Hardware Profile:</label>
+                <select id="hw-profile">
+                    <option value="A100">NVIDIA A100</option>
+                    <option value="H100">NVIDIA H100</option>
+                    <option value="consumer">Consumer (RTX 4090)</option>
+                </select>
+            </div>
+            <button id="run-sim-btn" class="primary-btn">Run Simulation</button>
+        </section>
+
+        <section class="metrics panel glass">
+            <h2>Throughput Comparison</h2>
+            <div id="throughput-chart"></div>
+        </section>
+
+        <section class="architectures panel glass">
+            <h2>Architectures</h2>
+            <div class="cards">
+                <div class="arch-card" data-arch="sync">
+                    <h3>Synchronous</h3>
+                    <p>Baseline. All GPUs roll out, then all train.</p>
+                    <div class="stats" id="stat-sync"></div>
+                </div>
+                <div class="arch-card" data-arch="async">
+                    <h3>Asynchronous</h3>
+                    <p>Separate rollout and training pools.</p>
+                    <div class="stats" id="stat-async"></div>
+                </div>
+                <div class="arch-card" data-arch="pipeline">
+                    <h3>Pipeline</h3>
+                    <p>Micro-batch pipelining.</p>
+                    <div class="stats" id="stat-pipeline"></div>
+                </div>
+                <div class="arch-card" data-arch="streaming">
+                    <h3>Streaming</h3>
+                    <p>Continuous execution streams.</p>
+                    <div class="stats" id="stat-streaming"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tradeoffs panel glass">
+            <h2>Throughput vs Staleness</h2>
+            <div id="scatter-plot"></div>
+        </section>
+
+        <section class="validation panel glass">
+            <h2>Paper Validation</h2>
+            <table id="validation-table">
+                <thead>
+                    <tr>
+                        <th>Architecture</th>
+                        <th>Reported Speedup</th>
+                        <th>Simulated Speedup</th>
+                        <th>Error</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Populated via JS -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer>
+        <p>Built with ❤️ for AI scaling. <a href="https://github.com/Samkoduru/async-rl-simulator">GitHub Repo</a></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

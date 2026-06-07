@@ -1,0 +1,9 @@
+hardware:
+  name: RTX_4090
+  flops_tera: 82
+  memory_bandwidth_gb: 1008
+  interconnect_bandwidth_gb: 32
+
+cluster:
+  num_gpus: 4
+  network_topology: PCIe

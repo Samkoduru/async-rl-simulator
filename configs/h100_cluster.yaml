@@ -1,0 +1,9 @@
+hardware:
+  name: H100
+  flops_tera: 989
+  memory_bandwidth_gb: 3350
+  interconnect_bandwidth_gb: 900
+
+cluster:
+  num_gpus: 64
+  network_topology: NVLink

@@ -1,0 +1,19 @@
+{
+  "AReaL": {
+    "speedup": 2.77,
+    "model": "235B MoE",
+    "architecture": "async"
+  },
+  "PipelineRL": {
+    "speedup": 2.0,
+    "model": "Reasoning tasks",
+    "gpus": 32,
+    "architecture": "pipeline"
+  },
+  "AsyncFlow": {
+    "speedup": 2.03,
+    "model": "7B",
+    "gpus": 256,
+    "architecture": "streaming"
+  }
+}

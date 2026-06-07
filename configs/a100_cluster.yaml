@@ -1,0 +1,9 @@
+hardware:
+  name: A100
+  flops_tera: 312
+  memory_bandwidth_gb: 1555
+  interconnect_bandwidth_gb: 600
+
+cluster:
+  num_gpus: 32
+  network_topology: NVLink
